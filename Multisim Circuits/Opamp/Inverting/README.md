@@ -29,7 +29,7 @@ At the displayed cursor position, Multisim reads 49.550 mV on Channel A and -473
 
 ## Hardware measurements
 
-The channel assignment changes between capture groups. From 50 Hz through 10 kHz, CH1 (yellow, 500 mV/div) is the large output and CH2 (magenta, 50 mV/div) is the input. From 50 kHz through 10 MHz, CH1 (yellow, 5 mV/div) is the small input and CH2 (magenta, 500 mV/div, or 200 mV/div at 2 MHz) is the output. The table maps input/output accordingly for each row. Frequencies follow the filenames.
+The channel assignment changes between capture groups. From 50 Hz through 10 kHz, CH1 (yellow, 500 mV/div) is the large output and CH2 (magenta, 50 mV/div) is the input. At 50 kHz–500 kHz and 2 MHz–10 MHz, CH1 (yellow) is the input and CH2 (magenta) is the output. The 1 MHz capture uses CH1 as input and CH2 as output as well, with channel scaling of 100 mV/div and 50 mV/div respectively. The table maps input/output accordingly for each row. Frequencies follow the filenames.
 
 | Capture frequency | Input channel | Input (Vpp) | Output channel | Output (Vpp) | Gain magnitude (V/V) | Gain magnitude (dB) |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -41,13 +41,12 @@ The channel assignment changes between capture groups. From 50 Hz through 10 kHz
 | 5 kHz | CH2 | 0.194 | CH1 | 1.920 | 9.90 | 19.91 |
 | 10 kHz | CH2 | 0.198 | CH1 | 1.960 | 9.90 | 19.91 |
 | 500 kHz | CH1 | 0.0210 | CH2 | 0.220 | 10.48 | 20.40 |
+| 1 MHz | CH1 | 0.112 | CH2 | 0.216 | 1.93 | 5.71 |
 | 2 MHz | CH1 | 0.0206 | CH2 | 0.056 | 2.72 | 8.69 |
 | 5 MHz | CH1 | 0.0200 | CH2 | 0.032 | 1.60 | 4.08 |
 | 10 MHz | CH1 | 0.0208 | CH2 | 0.140 | 6.73 | 16.56 |
 
-Gain in dB is calculated as `20 * log10(|Vout(pp) / Vin(pp)|)`; it expresses magnitude, while the inverting phase is indicated separately by the waveforms. There is no `200Hz.png` capture in the current folder. At 1 kHz, the corrected measurement is `1.900 Vpp / 0.192 Vpp = 9.90 V/V` or 19.91 dB, close to the ideal magnitude of 10 V/V (20 dB). The 50 Hz–10 kHz readings are consistently near the expected gain. The 50 kHz, 100 kHz, and 200 kHz captures are retained in the gallery but omitted from this gain table because their apparent gains form a pronounced peak far above the nominal closed-loop gain; recheck probe/channel assignment or high-frequency coupling before reporting those measurements. The 5 MHz and 10 MHz measurements are also near the measurement floor and should not be used to infer a precise high-frequency response.
-
-No `1MHz.png` capture is present in this folder.
+Gain in dB is calculated as `20 * log10(|Vout(pp) / Vin(pp)|)`; it expresses magnitude, while the inverting phase is indicated separately by the waveforms. There is no `200Hz.png` capture in the current folder. At 1 kHz, the corrected measurement is `1.900 Vpp / 0.192 Vpp = 9.90 V/V` or 19.91 dB, close to the ideal magnitude of 10 V/V (20 dB). The 50 Hz–10 kHz readings are consistently near the expected gain. The 50 kHz, 100 kHz, and 200 kHz captures are retained in the gallery but omitted from this gain table because their apparent gains form a pronounced peak far above the nominal closed-loop gain; recheck probe/channel assignment or high-frequency coupling before reporting those measurements. The 1 MHz, 5 MHz, and 10 MHz measurements are also near the measurement floor or show anomalous gain and should not be used to infer a precise high-frequency response. At 1 MHz, the overlaid values give 0.112 Vpp input and 0.216 Vpp output, for 1.93 V/V or 5.71 dB.
 
 ## Hardware oscilloscope captures
 
@@ -62,5 +61,7 @@ The measurement overlays remain visible in each image. The table uses the displa
 | <img src="Hardware%20Images/5kHz.png" alt="Inverting amplifier hardware capture at 5 kHz" width="250"> | <img src="Hardware%20Images/10kHz.png" alt="Inverting amplifier hardware capture at 10 kHz" width="250"> | <img src="Hardware%20Images/50kHz.png" alt="Inverting amplifier hardware capture at 50 kHz" width="250"> |
 | 100 kHz | 200 kHz | 500 kHz |
 | <img src="Hardware%20Images/100kHz.png" alt="Inverting amplifier hardware capture at 100 kHz" width="250"> | <img src="Hardware%20Images/200kHz.png" alt="Inverting amplifier hardware capture at 200 kHz" width="250"> | <img src="Hardware%20Images/500kHz.png" alt="Inverting amplifier hardware capture at 500 kHz" width="250"> |
-| 2 MHz | 5 MHz | 10 MHz |
-| <img src="Hardware%20Images/2MHz.png" alt="Inverting amplifier hardware capture at 2 MHz" width="250"> | <img src="Hardware%20Images/5MHz.png" alt="Inverting amplifier hardware capture at 5 MHz" width="250"> | <img src="Hardware%20Images/10MHz.png" alt="Inverting amplifier hardware capture at 10 MHz" width="250"> |
+| 1 MHz | 2 MHz | 5 MHz |
+| <img src="Hardware%20Images/1MHz.png" alt="Inverting amplifier hardware capture at 1 MHz" width="250"> | <img src="Hardware%20Images/2MHz.png" alt="Inverting amplifier hardware capture at 2 MHz" width="250"> | <img src="Hardware%20Images/5MHz.png" alt="Inverting amplifier hardware capture at 5 MHz" width="250"> |
+| 10 MHz |
+| <img src="Hardware%20Images/10MHz.png" alt="Inverting amplifier hardware capture at 10 MHz" width="250"> |
