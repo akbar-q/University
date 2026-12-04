@@ -2,49 +2,58 @@
 
 Purpose
 - Tutor-only question list for the professional discussion.
-- Questions are based on the live code that reads a TMP36 sensor on A0, a PIR sensor on pin 2, and controls compressor/fan outputs on pins 12 and 13.
-- Use 1–2 Pass prompts, one Merit prompt and one Distinction prompt per discussion.
+- Questions are grouped by assessment criterion, not presented as a linear P1/P2/P3 sequence.
+- P4 and P5 assess Pass-level evidence. M4 assesses Merit-level evidence. D3 assesses Distinction-level evidence.
+- The questions are based on the live code that reads a TMP36 sensor on A0, a PIR sensor on pin 2, and controls compressor/fan outputs on pins 12 and 13.
+- Use suitable prompts from P4 and P5, then a refined M4 prompt and a D3 evaluation prompt according to the evidence demonstrated.
 
 ## Pass-level — P4/P5
 
-- P1. Explain the purpose of `pinMode()` in `setup()` and identify the input and output pins used in the code.
-- P2. Explain the line `int reading = analogRead(TMP36_PIN);`. What range can `reading` have on a 5 V Arduino, and what does a higher reading represent?
-- P3. Trace the exact calculation from ADC reading to temperature:
+### P4 — Implement and explain the embedded system code
+
+- Explain the purpose of `pinMode()` in `setup()` and identify the input and output pins used in the code.
+- Explain the line `int reading = analogRead(TMP36_PIN);`. What range can `reading` have on a 5 V Arduino, and what does a higher reading represent?
+- Trace the exact calculation from ADC reading to temperature:
   `voltage = reading * (5.0 / 1023.0);`
   `temperature = (voltage - 0.5) * 100.0;`
-- P4. Calculate the temperature for a TMP36 voltage of 0.75 V and explain whether both cooling outputs should be ON or OFF when the PIR is HIGH.
-- P5. Explain what `digitalRead(PIR_PIN) == HIGH` means in this program.
-- P6. Show the condition that turns the compressor and fan LEDs ON. Why is 26 °C used?
-- P7. Show the condition that turns both outputs OFF. Why is 24 °C used rather than 26 °C?
-- P8. Present the initial test plan. Include occupancy, low temperature, high temperature and a 24–26 °C hysteresis test.
-- P9. Show the complete code path for: occupied room → temperature above 26 °C → fan and compressor LEDs ON.
-- P10. Demonstrate the code behaviour at 25 °C. Explain whether the outputs remain ON or OFF.
-- P11. What is the purpose of `delay(1000);`, and when does the code read sensors again?
-- P12. What happens to both outputs when the PIR is LOW, regardless of temperature?
+- Calculate the temperature for a TMP36 voltage of 0.75 V and explain whether both cooling outputs should be ON or OFF when the PIR is HIGH.
+- Explain what `digitalRead(PIR_PIN) == HIGH` means in this program.
+- Show the condition that turns the compressor and fan LEDs ON. Why is 26 °C used?
+- Show the condition that turns both outputs OFF. Why is 24 °C used rather than 26 °C?
+- Show the complete code path for: occupied room → temperature above 26 °C → fan and compressor LEDs ON.
+- Demonstrate the code behaviour at 25 °C. Explain whether the outputs remain ON or OFF.
+- What is the purpose of `delay(1000);`, and when does the code read sensors again?
+- What happens to both outputs when the PIR is LOW, regardless of temperature?
+
+### P5 — Present an initial test plan
+
+- Present the initial test plan. Include occupancy, low temperature, high temperature and a 24–26 °C hysteresis test.
+- Give the expected pass result for at least one normal test and one boundary test.
+- Explain how the test evidence will be recorded, for example with Serial output, screenshots or a pass/fail table.
 
 ## Merit-level — M4
 
-- M1. Present a refined test plan covering boundary values at 24 °C and 26 °C, a value between them, absent occupancy and repeated state transitions.
-- M2. Explain why hysteresis is useful in this HVAC control system. What failure could occur with only one threshold?
-- M3. Identify a value outside the normal ADC range and explain how the code could check for invalid sensor readings.
-- M4. Split the code into `readTemperature()`, `roomIsOccupied()` and `setCoolingState()` functions. Explain why this improves testability.
-- M5. Replace `delay(1000)` with `millis()` and explain how the response or structure changes.
-- M6. Describe a repeatability test for the PIR. How many trials would you use and what pass/fail criterion would you state?
-- M7. Explain how you would test the code using simulation values if physical TMP36/PIR hardware were unavailable.
-- M8. Compare the current `LOW`-`HIGH` control with a PWM variable fan. Which parts of the code would need to change?
-- M9. State one sensor or wiring fault that could make the system read a false temperature and describe an evidence-based test to find it.
-- M10. Explain the difference between testing the output LEDs and testing real compressor or fan hardware.
+- Present a refined test plan covering boundary values at 24 °C and 26 °C, a value between them, absent occupancy and repeated state transitions.
+- Explain why hysteresis is useful in this HVAC control system. What failure could occur with only one threshold?
+- Identify a value outside the normal ADC range and explain how the code could check for invalid sensor readings.
+- Split the code into `readTemperature()`, `roomIsOccupied()` and `setCoolingState()` functions. Explain why this improves testability.
+- Replace `delay(1000)` with `millis()` and explain how the response or structure changes.
+- Describe a repeatability test for the PIR. How many trials would you use and what pass/fail criterion would you state?
+- Explain how you would test the code using simulation values if physical TMP36/PIR hardware were unavailable.
+- Compare the current `LOW`-`HIGH` control with a PWM variable fan. Which parts of the code would need to change?
+- State one sensor or wiring fault that could make the system read a false temperature and describe an evidence-based test to find it.
+- Explain the difference between testing the output LEDs and testing real compressor or fan hardware.
 
 ## Distinction-level — D3
 
-- D1. Present measurements from a working system: raw ADC values, calculated temperatures, PIR state, output state and a comparison against a calibrated thermometer.
-- D2. Calculate and evaluate the temperature error. How did sensor accuracy, ADC resolution and noise affect the control decisions?
-- D3. Identify an actual software or integration defect found during testing. Show the evidence, the fix and the result of a repeated retest.
-- D4. Critically evaluate the 24–26 °C hysteresis band. Does it meet the requirement? Justify the risk of a wider or narrower band.
-- D5. Present peer feedback and explain one change made because of that feedback.
-- D6. Explain how you would protect real fan/compressor loads using a relay or MOSFET driver. What risks occur if the code is applied directly to the load?
-- D7. Explain a safe shutdown improvement for sensor failure, false PIR signals or loss of control output.
-- D8. Recommend and defend at least two changes toward an industrial implementation:
+- Present measurements from a working system: raw ADC values, calculated temperatures, PIR state, output state and a comparison against a calibrated thermometer.
+- Calculate and evaluate the temperature error. How did sensor accuracy, ADC resolution and noise affect the control decisions?
+- Identify an actual software or integration defect found during testing. Show the evidence, the fix and the result of a repeated retest.
+- Critically evaluate the 24–26 °C hysteresis band. Does it meet the requirement? Justify the risk of a wider or narrower band.
+- Present peer feedback and explain one change made because of that feedback.
+- Explain how you would protect real fan/compressor loads using a relay or MOSFET driver. What risks occur if the code is applied directly to the load?
+- Explain a safe shutdown improvement for sensor failure, false PIR signals or loss of control output.
+- Recommend and defend at least two changes toward an industrial implementation:
   - sensor range and plausibility checks;
   - debounced or confirmed PIR input;
   - non-blocking `millis()` timing;
@@ -52,8 +61,8 @@ Purpose
   - compressor minimum off-time;
   - external ADC or improved sensor calibration;
   - relay/MOSFET protection and isolation.
-- D9. Discuss the limitations of using LEDs as a substitute for real fan and compressor outputs. What timing or load evidence cannot be proven with LEDs alone?
-- D10. Compare the code's output response to the requirements. Include at least one result that does not meet a likely real-world performance expectation and propose a justified improvement.
+- Discuss the limitations of using LEDs as a substitute for real fan and compressor outputs. What timing or load evidence cannot be proven with LEDs alone?
+- Compare the code's output response to the requirements. Include at least one result that does not meet a likely real-world performance expectation and propose a justified improvement.
 
 ## Live offline programming test — 45–60 minutes
 
